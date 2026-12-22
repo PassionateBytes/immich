@@ -33,6 +33,7 @@ import {
 import { getPublicConfigQuery } from '#lib/queries/config-public.query.ts';
 import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
 import { getDatabaseBackupsQuery } from '#lib/queries/database-backup.query.ts';
+import { getDateMismatchesQuery } from '#lib/queries/date-review.query.ts';
 import { getAssetDuplicatesQuery } from '#lib/queries/duplicate.query.ts';
 import { getFacesQuery } from '#lib/queries/face.query.ts';
 import { getIntegrityReportQuery, getIntegrityReportSummaryQuery } from '#lib/queries/integrity-admin.query.ts';
@@ -156,6 +157,7 @@ const queries: Record<string, QueryFactory> = {
   getPublicConfigQuery: () => getPublicConfigQuery(),
   getUserConfigQuery: () => getUserConfigQuery(),
   getDatabaseBackupsQuery: () => getDatabaseBackupsQuery(),
+  getDateMismatchesQuery: () => getDateMismatchesQuery(),
   getAssetDuplicatesQuery: () => getAssetDuplicatesQuery(),
   getFacesQuery: () => getFacesQuery('asset-id'),
   getIntegrityReportSummaryQuery: () => getIntegrityReportSummaryQuery(),

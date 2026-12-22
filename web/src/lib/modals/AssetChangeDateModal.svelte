@@ -14,11 +14,12 @@
   interface Props {
     initialDate?: DateTime;
     initialTimeZone?: string;
-    asset: TimelineAsset;
+    asset: Pick<TimelineAsset, 'id'>;
+    onSelect?: (dateTimeOriginal: string) => void;
     onClose: (success: boolean) => void;
   }
 
-  let { initialDate = DateTime.now(), initialTimeZone, asset, onClose }: Props = $props();
+  let { initialDate = DateTime.now(), initialTimeZone, asset, onSelect, onClose }: Props = $props();
 
   let selectedDate = $state(initialDate.toFormat(dateTimeLocalInputFormat));
   const timezones = $derived(getTimezones(selectedDate));
@@ -27,6 +28,12 @@
   const onSubmit = async () => {
     if (!date?.isValid) {
       onClose(false);
+      return;
+    }
+
+    if (onSelect) {
+      onSelect(date.toISO());
+      onClose(true);
       return;
     }
 

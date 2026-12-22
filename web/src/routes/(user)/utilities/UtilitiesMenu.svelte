@@ -4,6 +4,7 @@
   import { Route } from '#lib/route.ts';
   import { Icon, Text, modalManager } from '@immich/ui';
   import {
+    mdiCalendarSearch,
     mdiCellphoneArrowDownVariant,
     mdiContentDuplicate,
     mdiCrosshairsGps,
@@ -16,6 +17,7 @@
   const links = [
     { href: Route.duplicatesUtility(), icon: mdiContentDuplicate, label: $t('review_duplicates') },
     { href: Route.largeFileUtility(), icon: mdiImageSizeSelectLarge, label: $t('review_large_files') },
+    { href: Route.dateReviewUtility(), icon: mdiCalendarSearch, label: $t('review_dates') },
     { href: Route.geolocationUtility(), icon: mdiCrosshairsGps, label: $t('manage_geolocation') },
     { href: Route.workflows(), icon: mdiStateMachine, label: $t('workflows') },
   ];

@@ -33,6 +33,7 @@ import {
   type AuthStatusResponseDto,
   type ClusterGroupRequestResponseDto,
   type CreateAlbumDto,
+  type DateReviewResponseDto,
   type DownloadInfoDto,
   type DuplicateResolveDto,
   type DuplicateResponseDto,
@@ -204,6 +205,7 @@ export class MockData {
   private readonly brokenAssetIds = new Set<string>();
   private readonly sharedLinks = new Map<string, SharedLinkResponseDto>();
   private readonly tags = new Map<string, TagResponseDto>();
+  readonly dateMismatches: DateReviewResponseDto[] = [];
   private readonly activities = new Map<string, ActivityResponseDto>();
   private readonly workflows = new Map<string, WorkflowResponseDto>();
   private readonly workflowLogs = new Map<string, WorkflowLogEntryDto[]>();
@@ -842,6 +844,22 @@ export class MockData {
     );
     this.albums.set(albumId, { ...album, albumUsers });
     return true;
+  }
+
+  addDateMismatch(dto: Partial<DateReviewResponseDto> = {}) {
+    const item: DateReviewResponseDto = {
+      id: crypto.randomUUID(),
+      originalFileName: 'IMG_20240611_100000.jpg',
+      thumbhash: null,
+      timeZone: null,
+      localDateTime: '2026-03-02T09:15:00.000Z',
+      suggestedDateTime: '2024-06-11T10:00:00.000Z',
+      matchStart: 4,
+      matchEnd: 19,
+      ...dto,
+    };
+    this.dateMismatches.push(item);
+    return item;
   }
 
   addDuplicates(assets: AssetResponseDto[]) {

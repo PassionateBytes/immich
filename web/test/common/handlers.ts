@@ -239,6 +239,8 @@ export const createHandlers = (data: MockData): Handlers => {
     checkBulkUpload: ({ body }) => ({
       json: { results: body.assets.map(({ id }) => ({ id, action: AssetUploadAction.Accept })) },
     }),
+    getDateMismatches: () => ({ json: data.dateMismatches }),
+    resolveDateMismatches: ({ body }) => ({ json: body.assets.map(({ id }) => ({ id, success: true })) }),
     getAssetDuplicates: () => ({ json: data.duplicateList() }),
     resolveDuplicates: ({ body }) => ({ json: data.resolveDuplicates(body) }),
     deleteDuplicates: ({ body }) => {

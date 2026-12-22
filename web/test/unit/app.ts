@@ -226,6 +226,18 @@ export const createApp = () => {
     toast: (text: string | RegExp) => page.getByText(text, { exact: true }),
     dialogButton: (name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true }),
     cancelButton: page.getByRole('dialog').getByRole('button', { name: 'cancel', exact: true }),
+    dateReview: {
+      cards: page.getByTestId('date-review-card'),
+      card: (name: string) => page.getByRole('button', { name: `change: ${name}`, exact: true }),
+      changeButton: button('change_count'),
+      changeAllButton: button('change_all'),
+      keepAllButton: button('keep_all'),
+      selectKeepAllButton: button('select_keep_all'),
+      batchSize: (name: string) => page.getByRole('radio', { name, exact: true }).first(),
+      position: (current: number, total: number) => page.getByText(`${current} / ${total}`),
+      endMessage: page.getByText('date_review_end', { exact: true }),
+      emptyMessage: page.getByText('date_review_empty', { exact: true }),
+    },
     duplicates: {
       keepToggle: (index: number) => button('keep').nth(index),
       stackButton: button('stack'),

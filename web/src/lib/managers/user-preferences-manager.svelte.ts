@@ -1,3 +1,4 @@
+import type { DateReviewBatchSize, DateReviewRule } from '#lib/utils/date-review-utils.ts';
 import { PersistedLocalStorage } from '#lib/utils/persisted.ts';
 import { isEqual } from 'lodash-es';
 
@@ -6,7 +7,17 @@ export type MemoriesPreferences = {
   onlyFavorites: boolean;
 };
 
+export type DateReviewPreferences = {
+  batchSize: DateReviewBatchSize;
+  rule: DateReviewRule;
+};
+
 class UserPreferencesManager {
+  #dateReview = new PersistedLocalStorage<DateReviewPreferences>(
+    'date-review-settings',
+    { batchSize: 'week', rule: 'week_or_more' },
+    { upgrade: 'merge' },
+  );
   #showDetailPanel = new PersistedLocalStorage<boolean>('asset-viewer-state', false);
   #showAssetPath = new PersistedLocalStorage<boolean>('asset-viewer-show-path', false);
   #showAssetOwners = new PersistedLocalStorage<boolean>('album-show-asset-owners', false);
@@ -18,6 +29,14 @@ class UserPreferencesManager {
       upgrade: 'merge',
     },
   );
+
+  get dateReview() {
+    return this.#dateReview.current;
+  }
+
+  set dateReview(value: DateReviewPreferences) {
+    this.#dateReview.current = value;
+  }
 
   get showDetailPanel() {
     return this.#showDetailPanel.current;
