@@ -7089,6 +7089,15 @@
         "operationId": "getDateMismatches",
         "parameters": [
           {
+            "description": "Locale (BCP 47) that decides between day and month for ambiguous dates in filenames",
+            "in": "query",
+            "name": "locale",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "description": "Time zone (IANA) for UTC filenames of assets without a time zone",
             "in": "query",
             "name": "timeZone",

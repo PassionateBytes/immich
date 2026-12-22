@@ -10,12 +10,25 @@ const DateReviewResolveItemSchema = z
   })
   .meta({ id: 'DateReviewResolveItemDto' });
 
+const isLocale = (value: string) => {
+  try {
+    return Intl.getCanonicalLocales(value).length === 1;
+  } catch {
+    return false;
+  }
+};
+
 export class DateReviewSearchDto extends createZodDto({
   timeZone: z
     .string()
     .refine((value) => IANAZone.isValidZone(value), 'Invalid time zone')
     .optional()
     .describe('Time zone (IANA) for UTC filenames of assets without a time zone'),
+  locale: z
+    .string()
+    .refine((value) => isLocale(value), 'Invalid locale')
+    .optional()
+    .describe('Locale (BCP 47) that decides between day and month for ambiguous dates in filenames'),
 }) {}
 
 export class DateReviewResponseDto extends createZodDto({

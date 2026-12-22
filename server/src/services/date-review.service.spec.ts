@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
+import type { DateReviewSearchDto } from 'src/dtos/date-review.dto.js';
 import { JobName } from 'src/enum.js';
 import { Resource } from 'src/resource-paths.js';
 import { DateReviewService } from 'src/services/date-review.service.js';
@@ -27,9 +28,9 @@ describe(DateReviewService.name, () => {
     ({ sut, mocks } = newTestService(DateReviewService));
   });
 
-  const getMismatches = (rows: ReturnType<typeof newRow>[], timeZone?: string) => {
+  const getMismatches = (rows: ReturnType<typeof newRow>[], dto: DateReviewSearchDto = {}) => {
     mocks.asset.streamForDateReview.mockReturnValue(makeStream(rows));
-    return sut.getMismatches(auth, { timeZone });
+    return sut.getMismatches(auth, dto);
   };
 
   describe('getMismatches', () => {
@@ -74,9 +75,28 @@ describe(DateReviewService.name, () => {
 
     it('should convert UTC names to the requested time zone if the asset has none', async () => {
       const row = newRow('PXL_20240611_222203123.jpg', '2024-06-12T00:22:03.000Z');
-      await expect(getMismatches([row], 'Europe/Amsterdam')).resolves.toEqual([]);
+      await expect(getMismatches([row], { timeZone: 'Europe/Amsterdam' })).resolves.toEqual([]);
       await expect(getMismatches([row])).resolves.toHaveLength(1);
     });
+
+    it.each([
+      ['en-US', '2024-06-11T12:00:00.000Z'],
+      ['de-DE', '2024-11-06T12:00:00.000Z'],
+      [undefined, '2024-11-06T12:00:00.000Z'],
+    ])('should read an ambiguous date in the order of the locale %s', async (locale, expected) => {
+      const row = newRow('06-11-2024.jpg', '2026-03-02T09:14:00.000Z');
+      const [result] = await getMismatches([row], { locale });
+      expect(result.suggestedDateTime).toEqual(new Date(expected));
+    });
+
+    it.each(['2024-06-11T09:14:00.000Z', '2024-11-06T09:14:00.000Z'])(
+      'should ignore an ambiguous date if one reading matches %s',
+      async (localDateTime) => {
+        const row = newRow('06-11-2024.jpg', localDateTime);
+        await expect(getMismatches([row], { locale: 'en-US' })).resolves.toEqual([]);
+        await expect(getMismatches([row], { locale: 'de-DE' })).resolves.toEqual([]);
+      },
+    );
 
     it('should use the new date while the metadata is still being written', async () => {
       const row = newRow('IMG_20240611_004203.jpg', '2026-03-02T09:14:00.000Z', {

@@ -9,7 +9,7 @@ import { BaseService } from 'src/services/base.service.js';
 import { hexOrBufferToBase64 } from 'src/utils/bytes.js';
 import { updateLockedColumns } from 'src/utils/database.js';
 import { asLocalTime, extractTimeZone } from 'src/utils/date.js';
-import { getFilenameDate } from 'src/utils/filename-date.js';
+import { getFilenameDate, isMonthFirst } from 'src/utils/filename-date.js';
 
 const isSameDay = (a: Date, b: Date) =>
   a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate();
@@ -23,6 +23,7 @@ const toLocalTime = (date: Date, timeZone: string) => {
 export class DateReviewService extends BaseService {
   async getMismatches(auth: AuthDto, dto: DateReviewSearchDto): Promise<DateReviewResponseDto[]> {
     const now = new Date();
+    const preferMonthFirst = !!dto.locale && isMonthFirst(dto.locale);
     const mismatches: DateReviewResponseDto[] = [];
 
     for await (const asset of this.assetRepository.streamForDateReview(auth.user.id)) {
@@ -31,15 +32,17 @@ export class DateReviewService extends BaseService {
         continue;
       }
 
-      const { value, isUtc, start, end } = filenameDate;
+      const { values, isUtc, start, end } = filenameDate;
       const { id, originalFileName, thumbhash, timeZone, dateTimeOriginal, lockedProperties } = asset;
 
       const isPending = dateTimeOriginal && lockedProperties?.includes('dateTimeOriginal');
       const localDateTime = isPending ? toLocalTime(dateTimeOriginal, timeZone ?? 'UTC') : asset.localDateTime;
-      const suggestedDateTime = isUtc ? toLocalTime(value, timeZone ?? dto.timeZone ?? 'UTC') : value;
-      if (isSameDay(localDateTime, suggestedDateTime)) {
+      const candidates = isUtc ? values.map((value) => toLocalTime(value, timeZone ?? dto.timeZone ?? 'UTC')) : values;
+      if (candidates.some((candidate) => isSameDay(localDateTime, candidate))) {
         continue;
       }
+
+      const suggestedDateTime = preferMonthFirst ? candidates.at(-1)! : candidates[0];
 
       mismatches.push({
         id,

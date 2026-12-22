@@ -29,6 +29,12 @@ describe(DateReviewController.name, () => {
       expect(status).toBe(400);
       expect(body).toEqual(factory.responses.validationError([{ path: ['timeZone'], message: 'Invalid time zone' }]));
     });
+
+    it('should reject an invalid locale', async () => {
+      const { status, body } = await request(ctx.getHttpServer()).get('/date-review').query({ locale: 'not_a_locale' });
+      expect(status).toBe(400);
+      expect(body).toEqual(factory.responses.validationError([{ path: ['locale'], message: 'Invalid locale' }]));
+    });
   });
 
   describe('POST /date-review/resolve', () => {

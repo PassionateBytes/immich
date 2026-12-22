@@ -5808,13 +5808,15 @@ export function getUserConfigDefaults(opts?: Oazapfts.RequestOpts) {
 /**
  * Retrieve date mismatches
  */
-export function getDateMismatches({ timeZone }: {
+export function getDateMismatches({ locale, timeZone }: {
+    locale?: string;
     timeZone?: string;
 }, opts?: Oazapfts.RequestOpts) {
     return oazapfts.ok(oazapfts.fetchJson<{
         status: 200;
         data: DateReviewResponseDto[];
     }>(`/date-review${QS.query(QS.explode({
+        locale,
         timeZone
     }))}`, {
         ...opts

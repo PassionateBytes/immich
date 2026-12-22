@@ -23,13 +23,17 @@ The button at the top right of the batch applies your selection and opens the ne
 
 ## Supported file names
 
-| Type                      | Example                        |
-| ------------------------- | ------------------------------ |
-| Date and time             | `IMG_20240611_143012.jpg`      |
-| Date and time, separated  | `signal-2024-06-15-134455.jpg` |
-| Date only                 | `IMG-20240612-WA0007.jpg`      |
-| Pixel (UTC)               | `PXL_20240618_071530123.jpg`   |
-| Day first                 | `11.06.2024.jpg`               |
-| Unix time in milliseconds | `FB_IMG_1718108412345.jpg`     |
+| Type                       | Example                              |
+| -------------------------- | ------------------------------------ |
+| Date and time              | `IMG_20240611_143012.jpg`            |
+| Date and time, separated   | `signal-2024-06-15-134455.jpg`       |
+| Date only                  | `IMG-20240612-WA0007.jpg`            |
+| Pixel (UTC)                | `PXL_20240618_071530123.jpg`         |
+| Day or month first         | `11.06.2024.jpg`, `06-13-2024.jpg`   |
+| Day or month first, joined | `12242013.jpg`                       |
+| Two-digit year             | `22-04-06 15-21-03 2160.jpg`         |
+| Unix time in milliseconds  | `FB_IMG_1718108412345.jpg`           |
 
 If the file name contains no time, 12:00 is used.
+
+Some dates, such as `06-11-2024`, can be read with the day or the month first. If one of the two readings matches the current date, the item is not listed. Otherwise, the locale from your app settings decides. Dates with dots are read with the day first.
