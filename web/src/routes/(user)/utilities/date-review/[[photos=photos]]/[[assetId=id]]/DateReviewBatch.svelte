@@ -132,7 +132,7 @@
       <Button
         size="small"
         shape="round"
-        class="min-w-32"
+        class="min-w-32 border border-primary"
         color="primary"
         variant={changeCount > 0 ? 'filled' : 'outline'}
         leadingIcon={changeCount > 0 ? mdiCalendarEdit : mdiCheck}
