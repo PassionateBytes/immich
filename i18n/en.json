@@ -2050,7 +2050,7 @@
   "select_all_duplicates": "Select all duplicates",
   "select_avatar_color": "Select avatar color",
   "select_change_all": "Select change all",
-  "select_changes_by_difference": "Preselect items for changing based on how far the current and parsed dates are apart",
+  "select_changes_by_difference": "Preselect items based on their time difference",
   "select_count": "{count, plural, one {Select #} other {Select #}}",
   "select_cutoff_date": "Select cutoff date",
   "select_face": "Select face",
