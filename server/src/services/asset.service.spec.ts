@@ -571,6 +571,10 @@ describe(AssetService.name, () => {
       });
       expect(mocks.asset.updateDateTimeOriginal).toHaveBeenCalledWith(['asset-1'], dateTimeRelative, timeZone);
       expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarWrite, data: { id: 'asset-1' } }]);
+      expectResourceEvents(mocks, {
+        userIds: [authStub.admin.user.id],
+        changed: [Resource.assets(), Resource.dateReview()],
+      });
     });
   });
 

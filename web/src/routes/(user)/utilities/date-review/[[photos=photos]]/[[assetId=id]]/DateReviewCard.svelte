@@ -123,8 +123,8 @@
           type="button"
           onclick={onReset}
           class="rounded-full hover:bg-primary/10"
-          title={$t('back_to_filename_date')}
-          aria-label="{$t('back_to_filename_date')}: {name}"
+          title={$t('back_to_parsed_date')}
+          aria-label="{$t('back_to_parsed_date')}: {name}"
         >
           <Icon icon={mdiRestore} size="14" aria-hidden />
         </button>

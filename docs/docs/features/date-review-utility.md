@@ -1,38 +1,40 @@
-# Review Dates Utility
+# Review dates utility
 
-Photos and videos can lose their original date, for example when they are copied, exported or sent through a messenger. Many file names still contain it. The review dates utility lists the items whose file name contains a different day than the date Immich uses, and lets you apply the date from the file name.
+Immich comes with a review dates utility to help you correct assets with a wrong date. Assets can lose their original date, for example when they are copied, exported or sent through a messenger, but many file names still contain it. The utility compares the date in the file name with the date Immich uses and lists every asset where the day is different. It can be found [here](https://my.immich.app/utilities/date-review).
 
-Open it from **Utilities > Review dates**. Only items you own are listed.
+Only assets you own are listed.
 
 ## Reviewing dates
 
-Items are sorted by the date in their file name and shown in batches of a day, week, month or year.
+The review dates page shows the assets in batches of a day, week, month or year, sorted by the date in the file name. For each asset, you can choose whether to **Change** or **Keep** its current date by selecting the image. Use **Edit** to enter a different date.
 
-Each item is set to either **Change** or **Keep**. Select an image to switch between the two, or select **Edit** to choose a different date. The arrow next to **Edit** restores the date from the file name.
+The button at the top right of the batch changes the selected dates and opens the next batch. The change can be undone from the message that appears afterwards. Assets that keep their date stay in the list.
 
-The menu next to **Select keep all** controls which items start with **Change**, based on how far the two dates are apart:
+Changed dates are also written to a [sidecar](/features/xmp-sidecars) file.
 
-- **A week or more off** (default) selects large differences, which are typical for items that lost their date.
-- **A week or less off** selects small differences, which are typical for items that were saved a few days after they were taken.
+### Automatic preselection
 
-The button at the top right of the batch applies your selection and opens the next batch. You can undo the change from the message that appears afterwards. Items you keep are not changed and stay in the list.
+Immich automatically preselects which dates to change, based on how far the two dates are apart. The limit can be changed in the menu next to **Select keep all**:
+
+- **A week or more off** is the default. Large differences are typical for assets that lost their date.
+- **A week or less off** and similar options select small differences, which are typical for assets that were saved a few days after they were taken.
 
 :::warning
-**Change all** changes every listed item in all batches, including items set to **Keep**.
+**Change all** changes the date of every listed asset in all batches, including assets set to **Keep**.
 :::
 
 ## Supported file names
 
-| Type                       | Example                              |
-| -------------------------- | ------------------------------------ |
-| Date and time              | `IMG_20240611_143012.jpg`            |
-| Date and time, separated   | `signal-2024-06-15-134455.jpg`       |
-| Date only                  | `IMG-20240612-WA0007.jpg`            |
-| Pixel (UTC)                | `PXL_20240618_071530123.jpg`         |
-| Day or month first         | `11.06.2024.jpg`, `06-13-2024.jpg`   |
-| Day or month first, joined | `12242013.jpg`                       |
-| Two-digit year             | `22-04-06 15-21-03 2160.jpg`         |
-| Unix time in milliseconds  | `FB_IMG_1718108412345.jpg`           |
+| Type                       | Example                            |
+| -------------------------- | ---------------------------------- |
+| Date and time              | `IMG_20240611_143012.jpg`          |
+| Date and time, separated   | `signal-2024-06-15-134455.jpg`     |
+| Date only                  | `IMG-20240612-WA0007.jpg`          |
+| Pixel (UTC)                | `PXL_20240618_071530123.jpg`       |
+| Day or month first         | `11.06.2024.jpg`, `06-13-2024.jpg` |
+| Day or month first, joined | `12242013.jpg`                     |
+| Two-digit year             | `22-04-06 15-21-03 2160.jpg`       |
+| Unix time in milliseconds  | `FB_IMG_1718108412345.jpg`         |
 
 If the file name contains no time, 12:00 is used.
 

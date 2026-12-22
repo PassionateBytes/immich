@@ -128,6 +128,7 @@ export class AssetService extends BaseService {
           (isFavorite !== undefined || changesVisibility) && Resource.assetStatistics(),
           ...(changesVisibility ? ASSET_VISIBILITY_DEPENDENT_PATHS : []),
           (isFavorite !== undefined || latitude !== undefined || longitude !== undefined) && Resource.mapMarkers(),
+          dateTimeOriginal !== undefined && Resource.dateReview(),
         ],
       });
     }
@@ -200,6 +201,8 @@ export class AssetService extends BaseService {
           ...(visibility === undefined ? [] : ASSET_VISIBILITY_DEPENDENT_PATHS),
           (isFavorite !== undefined || latitude !== undefined || longitude !== undefined) && Resource.mapMarkers(),
           duplicateId !== undefined && Resource.duplicates(),
+          (dateTimeOriginal !== undefined || dateTimeRelative !== undefined || timeZone !== undefined) &&
+            Resource.dateReview(),
         ],
       });
     }

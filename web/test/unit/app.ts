@@ -227,7 +227,6 @@ export const createApp = () => {
     dialogButton: (name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true }),
     cancelButton: page.getByRole('dialog').getByRole('button', { name: 'cancel', exact: true }),
     dateReview: {
-      cards: page.getByTestId('date-review-card'),
       card: (name: string) => page.getByRole('button', { name: `change: ${name}`, exact: true }),
       changeButton: button('change_count'),
       changeAllButton: button('change_all'),

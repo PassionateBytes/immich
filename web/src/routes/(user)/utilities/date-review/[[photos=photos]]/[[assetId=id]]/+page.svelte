@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LinkToDocs from '#lib/components/LinkToDocs.svelte';
   import OnEvents from '#lib/components/OnEvents.svelte';
   import UserPageLayout from '#lib/components/layouts/UserPageLayout.svelte';
   import Portal from '#lib/elements/Portal.svelte';
@@ -238,6 +239,12 @@
     previousAsset: previousId ? previousQuery.data : undefined,
   });
 
+  const onAssetUpdate = async ({ id }: { id: string }) => {
+    if (id === assetViewerManager.asset?.id) {
+      await queryClient.invalidateQueries({ queryKey: QueryKeys.dateReview() });
+    }
+  };
+
   const whenActive = (callback: () => unknown) => () => {
     if (!modalManager.isOpen()) {
       callback();
@@ -249,10 +256,7 @@
   });
 </script>
 
-<OnEvents
-  onAssetUpdate={() => void queryClient.invalidateQueries({ queryKey: QueryKeys.dateReview() })}
-  onAssetsDelete={removeDateMismatches}
-/>
+<OnEvents {onAssetUpdate} onAssetsDelete={removeDateMismatches} />
 
 <svelte:window
   {@attach shortcuts(
@@ -319,7 +323,10 @@
   <div class="mx-auto max-w-7xl">
     {#if items.length > 0}
       <div class="mb-4 md:hidden">{@render batchSizeSelector()}</div>
-      <Text size="small" color="muted" class="mb-4">{$t('date_review_description')}</Text>
+      <Text size="small" color="muted" class="mb-4">
+        {$t('date_review_description')}
+        <LinkToDocs href="https://docs.immich.app/features/date-review-utility" />
+      </Text>
     {/if}
 
     {#if batch}

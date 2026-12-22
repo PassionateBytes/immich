@@ -1,4 +1,7 @@
+import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
+import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import { Route } from '#lib/route.ts';
+import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
 import { expect } from 'vitest';
 import Page from './+page.svelte';
@@ -114,4 +117,22 @@ test('changing the batch size keeps the current item in view', async ({ data, ro
   await expect.element(app.dateReview.position(1, 2)).toBeVisible();
   await expect.element(app.dateReview.card('a.jpg')).toBeVisible();
   await expect.element(app.dateReview.card('next.jpg')).toBeVisible();
+});
+
+test('only an update of the viewed asset reloads the list', async ({ data, router, render, settle, api }) => {
+  const [viewed, other] = [factory.asset(), factory.asset()];
+  data.addDateMismatch({ id: viewed.id });
+  data.addDateMismatch({ id: other.id });
+  await router.goto(Route.dateReviewUtility());
+  await render(Page, load);
+  const initial = api.getDateMismatches.calls.length;
+
+  assetViewerManager.setAsset(viewed);
+  eventManager.emit('AssetUpdate', other);
+  await settle();
+  expect(api.getDateMismatches.calls).toHaveLength(initial);
+
+  eventManager.emit('AssetUpdate', viewed);
+  await settle();
+  expect(api.getDateMismatches.calls).toHaveLength(initial + 1);
 });

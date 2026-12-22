@@ -99,7 +99,7 @@
           </Button>
         </div>
         <Dropdown
-          title={$t('select_changes_by_difference')}
+          title={$t('date_review_preselect')}
           hideTextOnSmallScreen={false}
           options={[...dateReviewRules]}
           selectedOption={rule}

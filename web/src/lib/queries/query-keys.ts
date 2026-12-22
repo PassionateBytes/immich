@@ -89,7 +89,7 @@ export const QueryKeys = {
   userConfig: () => ['config'],
 
   // date review
-  dateReview: (...params: [{ timeZone?: string }?]) => ['date-review', ...params],
+  dateReview: (...params: [{ timeZone?: string; locale?: string }?]) => ['date-review', ...params],
 
   // duplicates
   duplicates: () => ['duplicates'],

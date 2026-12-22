@@ -307,6 +307,10 @@ export const createApp = (page: Page, data: MockData) => {
     duplicates: {
       viewButton: button('view'),
     },
+    dateReview: {
+      cards: page.getByTestId('date-review-card'),
+      viewButton: (name: string) => button(`view: ${name}`),
+    },
     geolocation: {
       allButton: button('all'),
       noGpsButton: button('no_gps'),

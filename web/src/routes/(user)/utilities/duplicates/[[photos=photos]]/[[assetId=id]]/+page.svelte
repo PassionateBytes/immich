@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LinkToDocs from '#lib/components/LinkToDocs.svelte';
   import UserPageLayout from '#lib/components/layouts/UserPageLayout.svelte';
   import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
   import { languageManager } from '#lib/managers/language-manager.svelte.ts';
@@ -32,7 +33,6 @@
   import { page } from '$app/state';
   import type { PageData } from './$types';
   import DuplicatesCompareControl from './DuplicatesCompareControl.svelte';
-  import LinkToDocs from './LinkToDocs.svelte';
 
   const queries = {
     config: createPreloadedQuery(getUserConfigQuery),

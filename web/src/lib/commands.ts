@@ -9,6 +9,7 @@ import {
   mdiAccountOutline,
   mdiArchiveArrowDownOutline,
   mdiBookshelf,
+  mdiCalendarSearch,
   mdiCog,
   mdiContentDuplicate,
   mdiCrosshairsGps,
@@ -193,6 +194,11 @@ export const getPagesProvider = ($t: MessageFormatter) => {
       title: $t('review_large_files'),
       icon: mdiImageSizeSelectLarge,
       href: Route.largeFileUtility(),
+    },
+    {
+      title: $t('review_dates'),
+      icon: mdiCalendarSearch,
+      href: Route.dateReviewUtility(),
     },
     {
       title: $t('manage_geolocation'),
