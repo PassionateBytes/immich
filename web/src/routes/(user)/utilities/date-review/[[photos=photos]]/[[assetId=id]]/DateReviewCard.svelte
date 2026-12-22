@@ -11,7 +11,6 @@
     mdiCalendarSearch,
     mdiFileImageOutline,
     mdiMagnifyPlus,
-    mdiPencilOutline,
     mdiRestore,
   } from '@mdi/js';
   import { t } from 'svelte-i18n';
@@ -118,27 +117,26 @@
     <InfoRow icon={mdiArrowLeftRight} title={$t('difference')}>
       {$t(differenceKeys[difference.unit], { values: { count: difference.count } })}
     </InfoRow>
-    <div class="flex w-full items-center justify-center gap-1 text-xs font-medium text-primary">
-      <button
-        type="button"
-        onclick={onEdit}
-        class="flex items-center gap-1 rounded-sm px-2 py-1.5 hover:bg-primary/10"
-        aria-label="{$t('edit_date_and_time')}: {name}"
-      >
-        <Icon icon={mdiPencilOutline} size="14" aria-hidden />
-        {$t('edit')}
-      </button>
+    <div class="flex w-full items-center justify-end gap-2 px-2 py-1.5 text-xs text-primary">
       {#if isEdited}
         <button
           type="button"
           onclick={onReset}
-          class="rounded-full p-1.5 hover:bg-primary/10"
+          class="rounded-full hover:bg-primary/10"
           title={$t('back_to_filename_date')}
           aria-label="{$t('back_to_filename_date')}: {name}"
         >
           <Icon icon={mdiRestore} size="14" aria-hidden />
         </button>
       {/if}
+      <button
+        type="button"
+        onclick={onEdit}
+        class="underline-offset-2 hover:underline"
+        aria-label="{$t('edit_date_and_time')}: {name}"
+      >
+        {$t('edit')}
+      </button>
     </div>
   </div>
 </div>
