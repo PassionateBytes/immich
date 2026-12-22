@@ -8,7 +8,7 @@
     type DateReviewRule,
   } from '#lib/utils/date-review-utils.ts';
   import { fromISODateTimeUTC, getDateLocaleString } from '#lib/utils/timeline-util.ts';
-  import { Button, IconButton, Text } from '@immich/ui';
+  import { Button, IconButton } from '@immich/ui';
   import { mdiCalendarEdit, mdiCheck, mdiOrderBoolAscendingVariant, mdiRestore } from '@mdi/js';
   import { t } from 'svelte-i18n';
   import DateReviewCard from './DateReviewCard.svelte';
@@ -75,14 +75,7 @@
 
 <section class="mb-4 rounded-3xl border border-gray-300 pb-6 dark:border-2 dark:border-gray-700">
   <div class="top-0 z-2 rounded-t-3xl bg-light px-6 pt-5 pb-4 md:sticky">
-    <div class="mb-3 flex flex-wrap items-baseline gap-x-4">
-      <h2 class="text-lg font-semibold">{title}</h2>
-      <Text size="small" color="muted">
-        {$t('date_review_summary', {
-          values: { count: items.length, change: changeCount, keep: items.length - changeCount },
-        })}
-      </Text>
-    </div>
+    <h2 class="mb-3 text-lg font-semibold">{title}</h2>
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex text-xs">

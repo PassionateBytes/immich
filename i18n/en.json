@@ -917,7 +917,6 @@
   "date_review_rule_week_or_more": "A week or more off",
   "date_review_rule_year_or_less": "A year or less off",
   "date_review_rule_year_or_more": "A year or more off",
-  "date_review_summary": "{count, plural, one {# item} other {# items}}, {change, number} to change, {keep, number} to keep",
   "date_time_original": "Date/Time Original",
   "dates_changed_count": "Changed {count, plural, one {# date} other {# dates}}",
   "day": "Day",
