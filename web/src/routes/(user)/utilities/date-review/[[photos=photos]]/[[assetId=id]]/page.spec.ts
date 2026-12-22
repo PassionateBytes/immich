@@ -100,17 +100,18 @@ test('change all includes other batches and items set to keep', async ({ data, r
   await expect.element(app.dateReview.emptyMessage).toBeVisible();
 });
 
-test('applying all batches asks for confirmation', async ({ data, router, render, settle, api, app }) => {
+test('changing the batch size keeps the current item in view', async ({ data, router, render, settle, app }) => {
   data.addDateMismatch({ originalFileName: 'a.jpg' });
   data.addDateMismatch({ originalFileName: 'next.jpg', ...nextWeek });
-  await router.goto(Route.dateReviewUtility());
+  data.addDateMismatch({ originalFileName: 'later.jpg', suggestedDateTime: '2024-08-01T10:00:00.000Z' });
+  await router.goto(Route.dateReviewUtility({ index: 1 }));
   await render(Page, load);
+  await expect.element(app.dateReview.position(2, 3)).toBeVisible();
 
-  await app.dateReview.batchSize('all').click();
-  await expect.element(app.dateReview.card('next.jpg')).toBeVisible();
-  await app.dateReview.changeButton.click();
-  await app.cancelButton.click();
+  await app.dateReview.batchSize('month').click();
   await settle();
 
-  expect(api.resolveDateMismatches).not.toHaveBeenCalled();
+  await expect.element(app.dateReview.position(1, 2)).toBeVisible();
+  await expect.element(app.dateReview.card('a.jpg')).toBeVisible();
+  await expect.element(app.dateReview.card('next.jpg')).toBeVisible();
 });

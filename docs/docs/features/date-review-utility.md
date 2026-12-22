@@ -6,9 +6,9 @@ Open it from **Utilities > Review dates**. Only items you own are listed.
 
 ## Reviewing dates
 
-Items are sorted by the date in their file name and shown in batches of a day, week, month or year. **All** shows every item on one page.
+Items are sorted by the date in their file name and shown in batches of a day, week, month or year.
 
-Each item is set to either **Change** or **Keep**. Select an image to switch between the two, or select **Edit** to choose a different date.
+Each item is set to either **Change** or **Keep**. Select an image to switch between the two, or select **Edit** to choose a different date. The arrow next to **Edit** restores the date from the file name.
 
 The menu next to **Select keep all** controls which items start with **Change**, based on how far the two dates are apart:
 

@@ -62,11 +62,10 @@ describe('groupDateReviewItems', () => {
     expect(getIds('week')).toEqual(['1,2,3', '4', '5']);
     expect(getIds('month')).toEqual(['1,2,3', '4', '5']);
     expect(getIds('year')).toEqual(['1,2,3,4', '5']);
-    expect(getIds('all')).toEqual(['1,2,3,4,5']);
   });
 
   it('should return no groups without items', () => {
-    expect(groupDateReviewItems([], 'all')).toEqual([]);
+    expect(groupDateReviewItems([], 'week')).toEqual([]);
   });
 });
 

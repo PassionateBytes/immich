@@ -8,8 +8,8 @@
     type DateReviewRule,
   } from '#lib/utils/date-review-utils.ts';
   import { fromISODateTimeUTC, getDateLocaleString } from '#lib/utils/timeline-util.ts';
-  import { Button, Text } from '@immich/ui';
-  import { mdiCalendarEdit, mdiCheck, mdiOrderBoolAscendingVariant } from '@mdi/js';
+  import { Button, IconButton, Text } from '@immich/ui';
+  import { mdiCalendarEdit, mdiCheck, mdiOrderBoolAscendingVariant, mdiRestore } from '@mdi/js';
   import { t } from 'svelte-i18n';
   import DateReviewCard from './DateReviewCard.svelte';
 
@@ -23,7 +23,7 @@
     isEdited: (item: DateReviewItem) => boolean;
     getNewDateTime: (item: DateReviewItem) => string;
     onSelect: (items: DateReviewItem[], isSelected: boolean) => void;
-    onReset: () => void;
+    onReset: (items: DateReviewItem[]) => void;
     onRuleChange: (rule: DateReviewRule) => void;
     onApply: () => void;
     onView: (item: DateReviewItem) => void;
@@ -117,16 +117,24 @@
           })}
         />
         {#if hasOverrides}
-          <Button size="small" variant="ghost" color="secondary" onclick={onReset}>
-            {$t('back_to_preselection')}
-          </Button>
+          <IconButton
+            size="small"
+            shape="round"
+            variant="ghost"
+            color="secondary"
+            icon={mdiRestore}
+            title={$t('back_to_preselection')}
+            aria-label={$t('back_to_preselection')}
+            onclick={() => onReset(items)}
+          />
         {/if}
       </div>
       <Button
         size="small"
         shape="round"
         class="min-w-32"
-        color={changeCount > 0 ? 'primary' : 'success'}
+        color="primary"
+        variant={changeCount > 0 ? 'filled' : 'outline'}
         leadingIcon={changeCount > 0 ? mdiCalendarEdit : mdiCheck}
         onclick={onApply}
       >
@@ -165,6 +173,7 @@
               onToggle={() => onSelect([item], !isSelected(item))}
               onView={() => onView(item)}
               onEdit={() => onEdit(item)}
+              onReset={() => onReset([item])}
             />
           {/each}
         </div>

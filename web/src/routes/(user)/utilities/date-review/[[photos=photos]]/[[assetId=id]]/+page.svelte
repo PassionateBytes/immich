@@ -38,7 +38,7 @@
     type DateReviewRule,
   } from '#lib/utils/date-review-utils.ts';
   import { navigate } from '#lib/utils/navigation.ts';
-  import { Button, ButtonGroup, HStack, IconButton, Text, modalManager, shortcuts, toastManager } from '@immich/ui';
+  import { Button, HStack, IconButton, Text, modalManager, shortcuts, toastManager } from '@immich/ui';
   import { mdiCalendarEdit, mdiChevronLeft, mdiChevronRight, mdiKeyboard, mdiPageFirst, mdiPageLast } from '@mdi/js';
   import { DateTime } from 'luxon';
   import { onDestroy } from 'svelte';
@@ -61,7 +61,9 @@
   const choices = new SvelteMap<string, boolean>();
   const edits = new SvelteMap<string, string>();
 
-  const batchSize = $derived(userPreferencesManager.dateReview.batchSize);
+  const batchSize = $derived(
+    dateReviewBatchSizes.find((size) => size === userPreferencesManager.dateReview.batchSize) ?? 'week',
+  );
   const rule = $derived(userPreferencesManager.dateReview.rule);
   const batches = $derived(groupDateReviewItems(items, batchSize));
 
@@ -173,22 +175,13 @@
     }
 
     const changed = batch.items.filter((item) => isSelected(item));
-    const keep = batch.items.length - changed.length;
-    const nextIndex = keep > 0 ? index + 1 : index;
+    const nextIndex = changed.length < batch.items.length ? index + 1 : index;
     if (changed.length === 0) {
       await goToIndex(nextIndex);
       return;
     }
 
-    const confirm: ConfirmOptions | undefined =
-      batchSize === 'all'
-        ? {
-            prompt: $t('date_review_apply_confirmation', { values: { change: changed.length, keep } }),
-            confirmText: $t('change_count', { values: { count: changed.length } }),
-            confirmColor: 'primary',
-          }
-        : undefined;
-    await changeDates(changed, nextIndex, confirm);
+    await changeDates(changed, nextIndex);
   };
 
   const handleChangeAll = () =>
@@ -277,19 +270,30 @@
 />
 
 {#snippet batchSizeSelector()}
-  <ButtonGroup
-    size="small"
+  <div
+    role="group"
     aria-label={$t('batch_size')}
-    items={dateReviewBatchSizes.map((value) => ({ value, label: $t(value) }))}
-    value={batchSize}
-    onValueChange={handleBatchSize}
-  />
+    class="flex w-fit overflow-hidden rounded-full bg-gray-200 p-1 text-sm font-medium dark:bg-gray-700"
+  >
+    {#each dateReviewBatchSizes as size (size)}
+      <Button
+        size="small"
+        shape="round"
+        variant={size === batchSize ? 'filled' : 'ghost'}
+        color={size === batchSize ? 'primary' : 'secondary'}
+        aria-pressed={size === batchSize}
+        onclick={() => handleBatchSize(size)}
+      >
+        {$t(size)}
+      </Button>
+    {/each}
+  </div>
 {/snippet}
 
 <UserPageLayout title="{data.meta.title} ({items.length.toLocaleString($locale)})" scrollbar={true}>
   {#snippet buttons()}
     <HStack gap={1}>
-      <div class="hidden lg:block">{@render batchSizeSelector()}</div>
+      <div class="hidden md:block">{@render batchSizeSelector()}</div>
       <Button
         leadingIcon={mdiCalendarEdit}
         onclick={handleChangeAll}
@@ -298,7 +302,7 @@
         variant="ghost"
         color="secondary"
       >
-        <Text class="hidden md:block">{$t('change_all')}</Text>
+        <Text class="hidden lg:block">{$t('change_all')}</Text>
       </Button>
       <IconButton
         shape="round"
@@ -314,14 +318,14 @@
 
   <div class="mx-auto max-w-7xl">
     {#if items.length > 0}
-      <div class="mb-4 lg:hidden">{@render batchSizeSelector()}</div>
+      <div class="mb-4 md:hidden">{@render batchSizeSelector()}</div>
       <Text size="small" color="muted" class="mb-4">{$t('date_review_description')}</Text>
     {/if}
 
     {#if batch}
       {#key batch.key}
         <DateReviewBatch
-          title={batchSize === 'all' ? $t('all_dates') : getDateReviewGroupTitle(batch.key, batchSize)}
+          title={getDateReviewGroupTitle(batch.key, batchSize)}
           items={batch.items}
           {rule}
           showDays={batchSize !== 'day'}
@@ -330,7 +334,7 @@
           isEdited={({ id }) => edits.has(id)}
           {getNewDateTime}
           onSelect={select}
-          onReset={() => reset(batch.items)}
+          onReset={reset}
           onRuleChange={handleRule}
           onApply={handleApply}
           onView={handleView}
@@ -338,53 +342,51 @@
         />
       {/key}
 
-      {#if batchSize !== 'all'}
-        <div class="mx-auto mb-16 flex w-full max-w-5xl items-center justify-between sm:px-6">
-          <div class="flex text-xs">
-            <Button
-              size="small"
-              leadingIcon={languageManager.rtl ? mdiPageLast : mdiPageFirst}
-              class="rounded-s-full px-2 sm:px-4"
-              href={Route.dateReviewUtility({ index: 0 })}
-              disabled={index === 0}
-            >
-              {$t('first')}
-            </Button>
-            <Button
-              size="small"
-              leadingIcon={languageManager.rtl ? mdiChevronRight : mdiChevronLeft}
-              class="rounded-e-full px-2 sm:px-4"
-              href={Route.dateReviewUtility({ index: Math.max(index - 1, 0) })}
-              disabled={index === 0}
-            >
-              {$t('previous')}
-            </Button>
-          </div>
-          <p class="rounded-lg border px-3 py-1 text-xs md:px-6 md:text-sm dark:bg-subtle">
-            {index + 1} / {batches.length.toLocaleString($locale)}
-          </p>
-          <div class="flex text-xs">
-            <Button
-              size="small"
-              trailingIcon={languageManager.rtl ? mdiChevronLeft : mdiChevronRight}
-              class="rounded-s-full px-2 sm:px-4"
-              href={Route.dateReviewUtility({ index: Math.min(index + 1, lastIndex) })}
-              disabled={index === lastIndex}
-            >
-              {$t('next')}
-            </Button>
-            <Button
-              size="small"
-              trailingIcon={languageManager.rtl ? mdiPageFirst : mdiPageLast}
-              class="rounded-e-full px-2 sm:px-4"
-              href={Route.dateReviewUtility({ index: lastIndex })}
-              disabled={index === lastIndex}
-            >
-              {$t('last')}
-            </Button>
-          </div>
+      <div class="mx-auto mb-16 flex w-full max-w-5xl items-center justify-between sm:px-6">
+        <div class="flex text-xs">
+          <Button
+            size="small"
+            leadingIcon={languageManager.rtl ? mdiPageLast : mdiPageFirst}
+            class="rounded-s-full px-2 sm:px-4"
+            href={Route.dateReviewUtility({ index: 0 })}
+            disabled={index === 0}
+          >
+            {$t('first')}
+          </Button>
+          <Button
+            size="small"
+            leadingIcon={languageManager.rtl ? mdiChevronRight : mdiChevronLeft}
+            class="rounded-e-full px-2 sm:px-4"
+            href={Route.dateReviewUtility({ index: Math.max(index - 1, 0) })}
+            disabled={index === 0}
+          >
+            {$t('previous')}
+          </Button>
         </div>
-      {/if}
+        <p class="rounded-lg border px-3 py-1 text-xs md:px-6 md:text-sm dark:bg-subtle">
+          {index + 1} / {batches.length.toLocaleString($locale)}
+        </p>
+        <div class="flex text-xs">
+          <Button
+            size="small"
+            trailingIcon={languageManager.rtl ? mdiChevronLeft : mdiChevronRight}
+            class="rounded-s-full px-2 sm:px-4"
+            href={Route.dateReviewUtility({ index: Math.min(index + 1, lastIndex) })}
+            disabled={index === lastIndex}
+          >
+            {$t('next')}
+          </Button>
+          <Button
+            size="small"
+            trailingIcon={languageManager.rtl ? mdiPageFirst : mdiPageLast}
+            class="rounded-e-full px-2 sm:px-4"
+            href={Route.dateReviewUtility({ index: lastIndex })}
+            disabled={index === lastIndex}
+          >
+            {$t('last')}
+          </Button>
+        </div>
+      </div>
     {:else if items.length > 0}
       <div class="flex flex-col items-center gap-3 rounded-3xl border border-gray-300 py-16 dark:border-gray-700">
         <h2 class="text-lg font-semibold">{$t('date_review_end')}</h2>

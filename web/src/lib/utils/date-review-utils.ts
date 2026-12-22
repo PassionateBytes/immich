@@ -4,7 +4,7 @@ import { fromISODateTimeUTC } from '#lib/utils/timeline-util.ts';
 import type { DateReviewResponseDto } from '@immich/sdk';
 import { DateTime } from 'luxon';
 
-export const dateReviewBatchSizes = ['day', 'week', 'month', 'year', 'all'] as const;
+export const dateReviewBatchSizes = ['day', 'week', 'month', 'year'] as const;
 export type DateReviewBatchSize = (typeof dateReviewBatchSizes)[number];
 
 export const dateReviewRules = [
@@ -63,12 +63,8 @@ export const matchesDateReviewRule = (rule: DateReviewRule, a: string, b: string
   return bound === 'more' ? days >= ruleDays[unit] : days <= ruleDays[unit];
 };
 
-const getGroupKey = (item: DateReviewItem, size: DateReviewBatchSize) => {
-  if (size === 'all') {
-    return size;
-  }
-  return fromISODateTimeUTC(item.suggestedDateTime).startOf(size, { useLocaleWeeks: true }).toISODate()!;
-};
+const getGroupKey = (item: DateReviewItem, size: DateReviewBatchSize) =>
+  fromISODateTimeUTC(item.suggestedDateTime).startOf(size, { useLocaleWeeks: true }).toISODate()!;
 
 export const groupDateReviewItems = (items: DateReviewItem[], size: DateReviewBatchSize): DateReviewGroup[] => {
   const groups = new Map<string, DateReviewItem[]>();
@@ -84,7 +80,7 @@ export const groupDateReviewItems = (items: DateReviewItem[], size: DateReviewBa
   return [...groups].map(([key, items]) => ({ key, items }));
 };
 
-export const getDateReviewGroupTitle = (key: string, size: Exclude<DateReviewBatchSize, 'all'>) => {
+export const getDateReviewGroupTitle = (key: string, size: DateReviewBatchSize) => {
   const start = fromISODateTimeUTC(key);
   switch (size) {
     case 'day': {
