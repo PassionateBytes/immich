@@ -23,7 +23,7 @@
     {title}
   </Text>
 
-  <div class="justify-self-end overflow-hidden rounded-sm text-end transition-colors">
+  <div class="max-w-full justify-self-end overflow-hidden rounded-sm text-end transition-colors">
     <Text size="tiny" class="break-all">
       {@render children()}
     </Text>
