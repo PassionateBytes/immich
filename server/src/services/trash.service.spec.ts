@@ -9,6 +9,7 @@ import { ServiceMocks, expectResourceEvents, newTestService } from 'test/utils.j
 
 const visibilityPaths = [
   Resource.albums(),
+  Resource.dateReview(),
   Resource.duplicates(),
   Resource.mapMarkers(),
   Resource.memories(),

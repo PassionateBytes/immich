@@ -36,6 +36,8 @@ export const Resource = {
   clusterGroup: ({ id }: IdParams) => `/cluster-groups/${id}`,
   clusterGroupRequestsForGroup: ({ id }: IdParams) => `/cluster-groups/${id}/requests`,
 
+  dateReview: () => '/date-review',
+
   duplicates: () => '/duplicates',
 
   faces: () => '/faces',

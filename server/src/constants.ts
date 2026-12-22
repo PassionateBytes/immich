@@ -27,6 +27,7 @@ export const VECTOR_VERSION_RANGE = '>=0.7 <2';
 
 export const ASSET_VISIBILITY_DEPENDENT_PATHS = [
   Resource.albums(),
+  Resource.dateReview(),
   Resource.duplicates(),
   Resource.mapMarkers(),
   Resource.memories(),
@@ -172,6 +173,7 @@ export const endpointTags: Record<ApiTag, string> = {
   [ApiTag.ConfigAdmin]: 'Endpoints to view and modify the full system configuration.',
   [ApiTag.ConfigPublic]: 'The system configuration properties that are visible to everyone.',
   [ApiTag.DatabaseBackups]: 'Manage backups of the Immich database.',
+  [ApiTag.DateReview]: 'Endpoints for finding and correcting assets with a date that differs from their filename.',
   [ApiTag.Deprecated]: 'Deprecated endpoints that are planned for removal in the next major release.',
   [ApiTag.Download]: 'Endpoints for downloading assets or collections of assets.',
   [ApiTag.Duplicates]: 'Endpoints for managing and identifying duplicate assets.',

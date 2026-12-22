@@ -521,6 +521,23 @@ order by
 limit
   $4
 
+-- AssetRepository.streamForDateReview
+select
+  "asset"."id",
+  "asset"."originalFileName",
+  "asset"."localDateTime",
+  "asset"."thumbhash",
+  "asset_exif"."dateTimeOriginal",
+  "asset_exif"."timeZone",
+  "asset_exif"."lockedProperties"
+from
+  "asset"
+  inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
+where
+  "asset"."visibility" in ('archive', 'timeline')
+  and "asset"."ownerId" = $1::uuid
+  and "asset"."deletedAt" is null
+
 -- AssetRepository.getLibraryScanPage
 select
   "id",

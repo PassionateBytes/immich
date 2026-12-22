@@ -36,6 +36,7 @@ const statResponse: AssetStatsResponseDto = {
 
 const visibilityPaths = [
   Resource.albums(),
+  Resource.dateReview(),
   Resource.duplicates(),
   Resource.mapMarkers(),
   Resource.memories(),

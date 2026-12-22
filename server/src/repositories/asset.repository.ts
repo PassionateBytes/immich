@@ -1119,6 +1119,26 @@ export class AssetRepository {
       .execute();
   }
 
+  @GenerateSql({ params: [DummyValue.UUID], stream: true })
+  streamForDateReview(ownerId: string) {
+    return this.db
+      .selectFrom('asset')
+      .$call(withDefaultVisibility)
+      .innerJoin('asset_exif', 'asset_exif.assetId', 'asset.id')
+      .select([
+        'asset.id',
+        'asset.originalFileName',
+        'asset.localDateTime',
+        'asset.thumbhash',
+        'asset_exif.dateTimeOriginal',
+        'asset_exif.timeZone',
+        'asset_exif.lockedProperties',
+      ])
+      .where('asset.ownerId', '=', asUuid(ownerId))
+      .where('asset.deletedAt', 'is', null)
+      .stream();
+  }
+
   @GenerateSql({ params: [DummyValue.UUID, DummyValue.STRING] })
   getLibraryScanPage(libraryId: string, after: string) {
     return this.db

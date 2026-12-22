@@ -1814,6 +1814,34 @@ export type UserConfigDto = {
     trash: UserConfigTrashDto;
     user: UserConfigUserDto;
 };
+export type DateReviewResponseDto = {
+    /** Asset ID */
+    id: string;
+    /** Current local date and time, expressed as UTC */
+    localDateTime: string;
+    /** End of the date in the filename (exclusive) */
+    matchEnd: number;
+    /** Start of the date in the filename */
+    matchStart: number;
+    /** Original file name */
+    originalFileName: string;
+    /** Local date and time from the filename, expressed as UTC */
+    suggestedDateTime: string;
+    /** Thumbhash for thumbnail generation (base64) */
+    thumbhash: string | null;
+    /** Time zone of the asset */
+    timeZone: string | null;
+};
+export type DateReviewResolveItemDto = {
+    /** New date and time, including the UTC offset */
+    dateTimeOriginal: string;
+    /** Asset ID */
+    id: string;
+};
+export type DateReviewResolveDto = {
+    /** Assets to update */
+    assets: DateReviewResolveItemDto[];
+};
 export type DownloadArchiveDto = {
     /** The name of the archive to download, without extension */
     archiveName?: string;
@@ -5776,6 +5804,36 @@ export function getUserConfigDefaults(opts?: Oazapfts.RequestOpts) {
     }>("/config/defaults", {
         ...opts
     }));
+}
+/**
+ * Retrieve date mismatches
+ */
+export function getDateMismatches({ timeZone }: {
+    timeZone?: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: DateReviewResponseDto[];
+    }>(`/date-review${QS.query(QS.explode({
+        timeZone
+    }))}`, {
+        ...opts
+    }));
+}
+/**
+ * Resolve date mismatches
+ */
+export function resolveDateMismatches({ dateReviewResolveDto }: {
+    dateReviewResolveDto: DateReviewResolveDto;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: BulkIdResponseDto[];
+    }>("/date-review/resolve", oazapfts.json({
+        ...opts,
+        method: "POST",
+        body: dateReviewResolveDto
+    })));
 }
 /**
  * Download asset archive

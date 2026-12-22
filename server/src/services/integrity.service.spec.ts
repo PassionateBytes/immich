@@ -123,6 +123,7 @@ describe(IntegrityService.name, () => {
             Resource.asset(asset),
             Resource.assetStatistics(),
             Resource.albums(),
+            Resource.dateReview(),
             Resource.duplicates(),
             Resource.mapMarkers(),
             Resource.memories(),

@@ -1296,6 +1296,7 @@ export enum ApiTag {
   ConfigAdmin = 'Config (admin)',
   ConfigPublic = 'Config (public)',
   DatabaseBackups = 'Database Backups (admin)',
+  DateReview = 'Date review',
   Deprecated = 'Deprecated',
   Download = 'Download',
   Duplicates = 'Duplicates',
