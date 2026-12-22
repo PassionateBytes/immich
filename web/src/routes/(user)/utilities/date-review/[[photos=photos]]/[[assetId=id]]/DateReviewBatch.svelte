@@ -95,7 +95,7 @@
             leadingIcon={mdiCheck}
             onclick={() => onSelect(items, false)}
           >
-            {$t('select_keep_all')}
+            {$t('date_review_select_keep_all')}
           </Button>
         </div>
         <Dropdown

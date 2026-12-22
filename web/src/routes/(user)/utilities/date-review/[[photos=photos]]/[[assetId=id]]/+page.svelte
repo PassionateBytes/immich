@@ -82,7 +82,7 @@
     ],
     actions: [
       { key: ['a'], action: $t('select_change_all') },
-      { key: ['d'], action: $t('select_keep_all') },
+      { key: ['d'], action: $t('date_review_select_keep_all') },
       { key: ['⇧', 'c'], action: $t('apply_batch') },
     ],
   };

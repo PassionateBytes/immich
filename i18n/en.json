@@ -918,6 +918,7 @@
   "date_review_rule_week_or_more": "A week or more off",
   "date_review_rule_year_or_less": "A year or less off",
   "date_review_rule_year_or_more": "A year or more off",
+  "date_review_select_keep_all": "Select keep all",
   "date_time_original": "Date/Time Original",
   "dates_changed_count": "Changed {count, plural, one {# date} other {# dates}}",
   "day": "Day",

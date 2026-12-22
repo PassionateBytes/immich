@@ -231,7 +231,7 @@ export const createApp = () => {
       changeButton: button('change_count'),
       changeAllButton: button('change_all'),
       keepAllButton: button('keep_all'),
-      selectKeepAllButton: button('select_keep_all'),
+      selectKeepAllButton: button('date_review_select_keep_all'),
       batchSize: (name: string) => button(name).first(),
       position: (current: number, total: number) => page.getByText(`${current} / ${total}`),
       endMessage: page.getByText('date_review_end', { exact: true }),
