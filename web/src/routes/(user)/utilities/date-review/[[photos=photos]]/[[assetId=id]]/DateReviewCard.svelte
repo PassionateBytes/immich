@@ -72,7 +72,7 @@
       <img
         src={getAssetMediaUrl({ id: item.id, cacheKey: item.thumbhash })}
         alt=""
-        class="h-44 w-full object-cover"
+        class="h-60 w-full object-cover"
         draggable="false"
         loading="lazy"
       />
