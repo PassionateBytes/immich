@@ -87,7 +87,7 @@ export const getDateReviewGroupTitle = (key: string, size: DateReviewBatchSize) 
       return start.toLocaleString(DateTime.DATE_HUGE);
     }
     case 'week': {
-      return getAlbumDateRange(key, start.plus({ days: 6 }).toISODate()!);
+      return getAlbumDateRange(start.toISO()!, start.plus({ days: 6 }).toISO()!);
     }
     case 'month': {
       return start.toLocaleString({ month: 'long', year: 'numeric' });

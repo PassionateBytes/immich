@@ -1,12 +1,14 @@
 import {
   getDateDifference,
   getDateParts,
+  getDateReviewGroupTitle,
   groupDateReviewItems,
   matchesDateReviewRule,
   toLocalDateTime,
   withTimeZone,
   type DateReviewItem,
 } from '#lib/utils/date-review-utils.ts';
+import { Settings } from 'luxon';
 
 const item = (id: string, suggestedDateTime: string) =>
   ({ id, suggestedDateTime, localDateTime: '2026-03-02T09:15:00.000Z' }) as DateReviewItem;
@@ -66,6 +68,17 @@ describe('groupDateReviewItems', () => {
 
   it('should return no groups without items', () => {
     expect(groupDateReviewItems([], 'week')).toEqual([]);
+  });
+});
+
+describe('getDateReviewGroupTitle', () => {
+  afterEach(() => {
+    Settings.defaultZone = 'system';
+  });
+
+  it.each(['America/New_York', 'UTC', 'Europe/Amsterdam'])('should show the whole week in %s', (timeZone) => {
+    Settings.defaultZone = timeZone;
+    expect(getDateReviewGroupTitle('2022-05-09', 'week')).toBe('May 9 – 15, 2022');
   });
 });
 
